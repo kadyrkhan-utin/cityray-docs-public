@@ -1,0 +1,473 @@
+{
+  "schema": "cityray-api-catalog/1",
+  "generatedAt": "2026-12-07",
+  "device": {
+    "vehicle": "Geely Cityray (Boyue Cool), платформа G426",
+    "model": "G426_J1",
+    "manufacturer": "QTI (Qualcomm)",
+    "platform": "Android Automotive (AAOS) в QVM (гость Android под QNX)",
+    "android": "11",
+    "apiLevel": 30,
+    "kernel": "5.4.86-qgki-debug-gbc0473b5be02-dirty",
+    "kernelBuild": "2025-05-11",
+    "oneosVersion": "1.0.20250508G(19b)",
+    "locale": "ru-RU",
+    "googlePlayServices": false,
+    "soc": "Qualcomm Snapdragon 855/860 (SM8150)",
+    "cores": "4 x Cortex-A76 + 4 x Cortex-A55",
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "armeabi"
+    ],
+    "ram": "10.06 GiB (10 ГБ), swap 4 GiB",
+    "storage": "128 ГБ флеш, userdata 58 ГБ",
+    "display": {
+      "width": 1440,
+      "height": 1920,
+      "orientation": "portrait",
+      "densityDpi": 164,
+      "dp": [
+        1405,
+        1873
+      ],
+      "smallestWidthDp": 1405,
+      "diagonalInch": 13.2
+    },
+    "input": [
+      "touchscreen (QVM virtio-input)",
+      "keyboard (QVM virtio-input)"
+    ],
+    "features": [
+      "android.hardware.type.automotive",
+      "android.hardware.ethernet",
+      "android.hardware.broadcastradio",
+      "android.software.webview"
+    ],
+    "packagesCount": 80,
+    "systemApps": 45,
+    "privApps": 41,
+    "access": {
+      "adb": "off (включается инженерным меню *#32279, слетает после перезагрузки)",
+      "root": "нет (su требует пароль, Magisk отсутствует)",
+      "shizuku": "не запущен"
+    }
+  },
+  "apis": [
+    {
+      "id": "oneos",
+      "name": "OneOS OpenAPI",
+      "kind": "AIDL bound service",
+      "service": "com.geely.service.oneosapi.OneOSApiService",
+      "manifest": [
+        "exported=true",
+        "persistent=true",
+        "sharedUserId=android.uid.system"
+      ],
+      "interfaces": [
+        "IServiceManager",
+        "IServiceManagerCallback",
+        "device.IDevice",
+        "mediacenter.IMediaCenter",
+        "mediacenter.ICarSpeedManager",
+        "mediacenter.IHeartbeatPacket",
+        "input.IInputManager",
+        "input.IInputListener",
+        "gesture.IGestureManager",
+        "gesture.IGestureEventNotifyCallback",
+        "appstore.IAppStoreInterface",
+        "appstore.IAppStoreSearchCallback",
+        "appstore.IAppStoreTaskCallback",
+        "camera.ICameraInterface",
+        "linkmanager.ILinkManager"
+      ],
+      "auth": "whitelist пакетов (ключи media_hmi_package, vr_service_package); при отказе RemoteException 'No Authorization to getService [%s] for [%s]'",
+      "availability": "закрыт для сторонних APK"
+    },
+    {
+      "id": "ecarx",
+      "name": "eCarX GKUI OpenAPI",
+      "kind": "framework SDK (jar + boot vdex)",
+      "jar": "ecarx-gkui-openapi-impl.jar",
+      "classes": [
+        "ECarXAPIBase",
+        "IServiceManager",
+        "openapi.IDevice",
+        "openapi.IPolicy",
+        "openapi.IBt",
+        "bt.BtAPI",
+        "bt.a2dp.IA2dp",
+        "bt.avrcp.IAvrcp",
+        "bt.hfp.IHfp",
+        "havc.HavcAPI",
+        "havc.IHavc",
+        "evs.EvsAPI",
+        "dvr.DVRAPI",
+        "navi.NaviAPI",
+        "push.PushAPI",
+        "policy.StateAPI",
+        "pki.PKIAPI"
+      ],
+      "auth": "IPolicy + PKI (политика/сертификат)",
+      "availability": "закрыт для сторонних APK"
+    },
+    {
+      "id": "android.car",
+      "name": "Android Car API (AAOS)",
+      "kind": "framework + CarService",
+      "jars": [
+        "android.car.jar",
+        "car-frameworks-service.jar",
+        "ecarx.car.jar"
+      ],
+      "services": [
+        "com.android.car (CarService, v11)",
+        "com.ecarx.car (ECarXCarService)"
+      ],
+      "permissions": {
+        "normal": [
+          "android.car.permission.CAR_ENERGY",
+          "android.car.permission.CAR_SPEED"
+        ],
+        "normalZero": [
+          "android.car.permission.READ_CAR_DISPLAY_UNITS",
+          "android.car.permission.CONTROL_CAR_DISPLAY_UNITS",
+          "android.car.permission.CAR_ENERGY_PORTS",
+          "android.car.permission.CAR_INFO",
+          "android.car.permission.CAR_EXTERIOR_ENVIRONMENT",
+          "android.car.permission.CAR_POWERTRAIN"
+        ],
+        "signaturePrivileged": 80
+      },
+      "availability": "CarPropertyManager и car-свойства требуют signature|privileged; обычному APK недоступны"
+    },
+    {
+      "id": "exported.components",
+      "name": "Экспортированные компоненты вендорских приложений",
+      "kind": "components",
+      "note": "exported=true без android:permission в манифесте; часть может проверять вызывающего внутри",
+      "items": [
+        {
+          "package": "com.geely.hvac",
+          "component": "content://com.geely.hvac",
+          "kind": "provider",
+          "what": "HVAC-панель: URI `hvac/query`, проекции open/close/getVisibility",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.geely.lifeControl",
+          "component": "LifeControlService",
+          "kind": "service",
+          "what": "action android.intent.action.LIFECONTROL_SERVICE",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.autolink.miscservice",
+          "component": "VehicleWindowService",
+          "kind": "service",
+          "what": "окна ТС (вендорный)",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.autolink.miscservice",
+          "component": "VarientService",
+          "kind": "service",
+          "what": "варианты/конфигурация ГУ",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.autolink.miscservice",
+          "component": "KeystoreService",
+          "kind": "service",
+          "what": "ключи/крипто",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.autolink.diagnosticservice",
+          "component": "DiagnosticService",
+          "kind": "service",
+          "what": "диагностика ТС",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.autolink.otaservice",
+          "component": "OTAService",
+          "kind": "service",
+          "what": "обновления ПО",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.autolink.otaservice",
+          "component": "OTAFdbusService",
+          "kind": "service",
+          "what": "OTA через FDBus",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.autolink.carproxyservice",
+          "component": "CarProxyService",
+          "kind": "service",
+          "what": "прокси car-API",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.autolink.dcm",
+          "component": "DeviceConnectService",
+          "kind": "service",
+          "what": "подключение устройства (телефон)",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.autolink.bluetoothservice",
+          "component": "BluetoothService",
+          "kind": "service",
+          "what": "BT-стек вендора",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.autolink.audioextservice",
+          "component": "AudioExtService / AudioExtControlService",
+          "kind": "service",
+          "what": "внешний аудио-контроль",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.autolink.multiwindow.service",
+          "component": "MultiWindowService",
+          "kind": "service",
+          "what": "мультиоконность ГУ",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.autolink.powerservice",
+          "component": "PowerService",
+          "kind": "service",
+          "what": "питание/сон",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.autolink.hardkeyservice",
+          "component": "HardKeyAdapterService",
+          "kind": "service",
+          "what": "аппаратные кнопки",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.autolink.tcamservice",
+          "component": "TcamService / XCallService / TBoxService",
+          "kind": "service",
+          "what": "телематика/T-Box",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.autolink.timesync.service",
+          "component": "TimeSyncService",
+          "kind": "service",
+          "what": "синхронизация времени",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.autolink.diminteraction",
+          "component": "DIMKeyService / DIMMediaInteractioncService / DIMNaviInteractioncService / DIMAppDockService",
+          "kind": "service",
+          "what": "взаимодействие с приборной панелью (DIM)",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.kotei.webserver",
+          "component": "CoreService",
+          "kind": "service",
+          "what": "AndServer HTTP (веб-пульт, /user/login, index)",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.kotei.psdbluetooth",
+          "component": "PsdBluetoothService",
+          "kind": "service",
+          "what": "BT пассажирского экрана",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.kotei.trackball",
+          "component": "TrackBallService",
+          "kind": "service",
+          "what": "трекбол/тач",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.geely.push",
+          "component": "PushService / PushContentProvider",
+          "kind": "service/provider",
+          "what": "push и облачные сообщения",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.geely.theme",
+          "component": "ThemeService",
+          "kind": "service",
+          "what": "темы",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.geely.usbservice",
+          "component": "UsbService",
+          "kind": "service",
+          "what": "USB-медиа",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.geely.vrmiddlewareservice",
+          "component": "VrMiddleWareService",
+          "kind": "service",
+          "what": "VR/голосовой посредник",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.geely.radio.service",
+          "component": "RadioService",
+          "kind": "service",
+          "what": "радио",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.geely.btservice",
+          "component": "BluetoothService",
+          "kind": "service",
+          "what": "BT-медиа",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.geely.cpaaservice",
+          "component": "CPAAService",
+          "kind": "service",
+          "what": "CarPlay/Android Auto мост",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.geely.energymanagement",
+          "component": "GlyChargingService",
+          "kind": "service",
+          "what": "энергия/зарядка",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.geely.gallery",
+          "component": "SearchProvider",
+          "kind": "provider",
+          "what": "поиск по галерее",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.geely.mediacenterservice",
+          "component": "MainService / MediaCenterReceiver",
+          "kind": "service/receiver",
+          "what": "медиацентр",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.geely.inputservice",
+          "component": "InputService",
+          "kind": "service",
+          "what": "ввод (кнопки руля)",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.geely.dimservice",
+          "component": "DimService",
+          "kind": "service",
+          "what": "приборная панель",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.geely.screengestureservice",
+          "component": "GestureService",
+          "kind": "service",
+          "what": "жесты экрана",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.geely.settings",
+          "component": "SettingSearchProvider",
+          "kind": "provider",
+          "what": "поиск настроек",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.iflytek.cutefly.speechclient.hmi",
+          "component": "SpeechClientService",
+          "kind": "service",
+          "what": "голосовой ассистент iFlytek",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.iflytek.autofly.avatar",
+          "component": "AvatarService / OperatorMallAidl",
+          "kind": "service",
+          "what": "аватар/магазин",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.igrs.autolink",
+          "component": "RaopServer / ScreenRecordService / KeepOnIosService",
+          "kind": "service",
+          "what": "AirPlay/запись экрана",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.ssyw.drservice",
+          "component": "DrService",
+          "kind": "service",
+          "what": "dead reckoning (GNSS)",
+          "permission": "без permission"
+        },
+        {
+          "package": "com.autolink.engineermode",
+          "component": "MainActivity",
+          "kind": "activity",
+          "what": "инженерное меню",
+          "permission": "без permission"
+        },
+        {
+          "package": "ecarx.controlboard",
+          "component": "QSFragment",
+          "kind": "service",
+          "what": "control board",
+          "permission": "без permission"
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "name": "Локальные сетевые интерфейсы",
+      "kind": "tcp/unix",
+      "items": [
+        {
+          "port": "18888/tcp 0.0.0.0",
+          "uid": 1000,
+          "what": "неизвестный системный сервис, не HTTP (молчит на GET)"
+        },
+        {
+          "port": "60002/tcp 192.168.118.1",
+          "uid": 1000,
+          "what": "неизвестный системный сервис"
+        },
+        {
+          "port": "34479/tcp 192.168.118.1",
+          "uid": 1041,
+          "what": "Bosch HAL IPC (com.bosch.cm.hal.audiotuning_server) — аудиотюнинг"
+        },
+        {
+          "port": "adbd (/dev/socket/adbd)",
+          "uid": -1,
+          "what": "ADB-демон запущен, TCP 5555 закрыт (отладка выключена)"
+        },
+        {
+          "port": "web-server",
+          "uid": -1,
+          "what": "com.kotei.webserver (AndServer): веб-пульт /user/login, index.html, управление медиа/тачем; запускается по требованию"
+        }
+      ]
+    }
+  ],
+  "packages": []
+}

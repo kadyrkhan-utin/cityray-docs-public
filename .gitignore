@@ -1,0 +1,11 @@
+*.apk
+*.apks
+*.xapk
+*.obb
+*.db
+*.dex
+*.jar
+*.zip
+*.strings*.txt
+*.log
+__pycache__/

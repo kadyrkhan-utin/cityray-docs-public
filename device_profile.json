@@ -1,0 +1,440 @@
+{
+  "schema": "cityray-device-profile/1",
+  "generatedAt": "2026-12-07",
+  "identity": {
+    "vehicle": "Geely Cityray (Boyue Cool), platform G426",
+    "headUnitModel": "G426_J1",
+    "manufacturer": "QTI (Qualcomm Technologies, Inc.)",
+    "brand": "Geely / OneOS",
+    "platform": "Android Automotive (AAOS) guest on QVM (QNX hypervisor host)",
+    "oneosVersion": "1.0.20250508G(19b)",
+    "locale": "ru-RU"
+  },
+  "android": {
+    "version": "11",
+    "apiLevel": 30,
+    "kernel": "5.4.86-qgki-debug-gbc0473b5be02-dirty",
+    "kernelBuild": "2025-05-11",
+    "javaRuntime": "ART (Android Runtime)",
+    "googlePlayServices": false,
+    "aaos": true,
+    "features": [
+      "android.hardware.type.automotive",
+      "android.hardware.ethernet",
+      "android.hardware.broadcastradio",
+      "android.software.webview"
+    ]
+  },
+  "cpu": {
+    "soc": "Qualcomm Snapdragon 855/860 (SM8150 family)",
+    "coresTotal": 8,
+    "visibleCores": 6,
+    "big": "4 x Cortex-A76 (0x804)",
+    "little": "4 x Cortex-A55 (0x805)",
+    "arch": "arm64 (AArch64), ARMv8-A",
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "armeabi"
+    ],
+    "abiNote": "в /system есть и 64-битные (508), и 32-битные (404) библиотеки"
+  },
+  "memory": {
+    "ramTotalBytes": 10808507392,
+    "ramTotalHuman": "10.06 GiB (заявлено 10 ГБ)",
+    "swapBytes": 4294967296,
+    "swapHuman": "4 GiB",
+    "storageFlashHuman": "128 ГБ (заявлено)",
+    "userdataHuman": "58 ГБ, свободно ~36 ГБ"
+  },
+  "display": {
+    "widthPx": 1440,
+    "heightPx": 1920,
+    "orientation": "portrait",
+    "densityDpi": 164,
+    "dpWidth": 1405,
+    "dpHeight": 1873,
+    "smallestWidthDp": 1405,
+    "sizeClass": "large / tablet (sw720dp+)",
+    "diagonalInch": 13.2,
+    "physicalDpiApprox": 182,
+    "input": [
+      "touchscreen (QVM virtio-input)",
+      "keyboard (QVM virtio-input)"
+    ]
+  },
+  "build": {
+    "compileSdk": 30,
+    "compileSdkNote": "вендорные приложения собраны с compileSdk 30 и 32; подойдёт 30–33",
+    "minSdkRecommended": 28,
+    "targetSdkRecommended": 30
+  },
+  "vendorApis": {
+    "oneos": {
+      "service": "com.geely.service.oneosapi.OneOSApiService",
+      "uid": "android.uid.system (sharedUserId)",
+      "exported": true,
+      "aidl": [
+        "IServiceManager",
+        "IServiceManagerCallback",
+        "device.IDevice",
+        "mediacenter.IMediaCenter",
+        "mediacenter.ICarSpeedManager",
+        "input.IInputManager",
+        "gesture.IGestureManager",
+        "appstore.IAppStoreInterface",
+        "camera.ICameraInterface",
+        "linkmanager.ILinkManager"
+      ],
+      "auth": "whitelist по пакетам (media_hmi_package, vr_service_package); иначе RemoteException 'No Authorization to getService'"
+    },
+    "ecarx": {
+      "jar": "ecarx-gkui-openapi-impl.jar",
+      "classes": [
+        "ECarXAPIBase",
+        "IServiceManager",
+        "openapi.IDevice",
+        "openapi.IPolicy",
+        "bt.BtAPI",
+        "havc.HavcAPI",
+        "evs.EvsAPI",
+        "dvr.DVRAPI",
+        "navi.NaviAPI",
+        "push.PushAPI",
+        "policy.StateAPI",
+        "pki.PKIAPI"
+      ],
+      "auth": "IPolicy / PKI"
+    },
+    "androidCar": {
+      "jar": "android.car.jar",
+      "service": "com.android.car (CarService v11) + com.ecarx.car (ECarXCarService)",
+      "permissions": "android.car.permission.* — в основном signature|privileged (0x12); некоторые normal (0x01)"
+    }
+  },
+  "install": {
+    "adb": "выключен, включается инженерным меню (*#32279) + QR/код; слетает после перезагрузки",
+    "root": "нет (su требует пароль), Magisk отсутствует",
+    "routes": [
+      "GStore (ru.mehanik88.gmarket)",
+      "Файловый менеджер",
+      "ADB после включения",
+      "установщик сообщества (обход фильтра приложений)"
+    ],
+    "limits": [
+      "нельзя заменить системный пакет",
+      "сертификаты платформы Geely недоступны",
+      "нет Google Play Services"
+    ]
+  },
+  "packages": [
+    {
+      "package": "com.android.contacts",
+      "name": "Контакты"
+    },
+    {
+      "package": "com.android.launcher3",
+      "name": "Launcher3"
+    },
+    {
+      "package": "com.autolink.engineermode",
+      "name": "Инженерный режим"
+    },
+    {
+      "package": "com.geely.push",
+      "name": "PushService"
+    },
+    {
+      "package": "com.igrs.autolink",
+      "name": "AutoDo"
+    },
+    {
+      "package": "app.revanced.android.youtube",
+      "name": "YouTube ReVanced"
+    },
+    {
+      "package": "com.android.settings",
+      "name": "Настройки"
+    },
+    {
+      "package": "com.atnsoft.calculator",
+      "name": "Калькулятор"
+    },
+    {
+      "package": "com.yandex.browser",
+      "name": "Яндекс Браузер"
+    },
+    {
+      "package": "com.yandex.browser.corp",
+      "name": "Яндекс Браузер"
+    },
+    {
+      "package": "ru.dublgis.dgismobile",
+      "name": "2ГИС"
+    },
+    {
+      "package": "com.ecarx.parking",
+      "name": "Обзор 360"
+    },
+    {
+      "package": "com.ecarx.xcapa",
+      "name": "自动泊车"
+    },
+    {
+      "package": "com.geely.dimservice",
+      "name": "DimService"
+    },
+    {
+      "package": "com.geely.gallery",
+      "name": "Галерея"
+    },
+    {
+      "package": "com.geely.hvac",
+      "name": "A/C"
+    },
+    {
+      "package": "com.geely.oneosphone",
+      "name": "Телефон"
+    },
+    {
+      "package": "com.geely.screengestureservice",
+      "name": "XCGestureService"
+    },
+    {
+      "package": "com.geely.settings",
+      "name": "Настройки"
+    },
+    {
+      "package": "com.geely.smartpilot",
+      "name": "Интелл. ассистенты водителя"
+    },
+    {
+      "package": "com.geely.theme",
+      "name": "主题商城"
+    },
+    {
+      "package": "com.tencent.wecarflow",
+      "name": "Медиа"
+    },
+    {
+      "package": "org.chromium.webview_shell",
+      "name": "WebView Browser Tester"
+    },
+    {
+      "package": "air.StrelkaHUDFREE",
+      "name": "HUD Speed"
+    },
+    {
+      "package": "app.revanced.android.apps.youtube.music",
+      "name": "YT Music ReVanced"
+    },
+    {
+      "package": "app.revanced.android.gms",
+      "name": "Настройки microG"
+    },
+    {
+      "package": "app.svodly",
+      "name": "Свод.ли"
+    },
+    {
+      "package": "com.accessibilitymanager",
+      "name": "Подпиратель Pro"
+    },
+    {
+      "package": "com.aleksan.button",
+      "name": "Button"
+    },
+    {
+      "package": "com.alphainventor.filemanager",
+      "name": "Файловый менеджер +"
+    },
+    {
+      "package": "com.archive_manager",
+      "name": "Архиватор ZIP и RAR"
+    },
+    {
+      "package": "com.arlosoft.macrodroid",
+      "name": "MacroDroid"
+    },
+    {
+      "package": "com.arlosoft.macrodroid.helper",
+      "name": "MD Helper"
+    },
+    {
+      "package": "com.cprextract.rarzip",
+      "name": "Unzip Rar"
+    },
+    {
+      "package": "com.dashboard.ru",
+      "name": "GVision"
+    },
+    {
+      "package": "com.deepseek.chat",
+      "name": "DeepSeek"
+    },
+    {
+      "package": "com.drchernj.dayscalculator",
+      "name": "Калькулятор дат"
+    },
+    {
+      "package": "com.drive2",
+      "name": "DRIVE2"
+    },
+    {
+      "package": "com.dshbox.app",
+      "name": "DSHBox"
+    },
+    {
+      "package": "com.dtech.datecalculator",
+      "name": "Счетчик дней"
+    },
+    {
+      "package": "com.frack.xeq",
+      "name": "Эквалайзер"
+    },
+    {
+      "package": "com.geely.atlaslauncher",
+      "name": "AtlasLauncher"
+    },
+    {
+      "package": "com.geely.boyue.widgets",
+      "name": "My Geely Widgets"
+    },
+    {
+      "package": "com.loudtalks",
+      "name": "Zello"
+    },
+    {
+      "package": "com.mmwtl.atlasappwidget",
+      "name": "Atlas App Widget"
+    },
+    {
+      "package": "com.mmwtl.atlasclimatewidget",
+      "name": "Atlas Climate Widget"
+    },
+    {
+      "package": "com.mmwtl.atlasmediawidget",
+      "name": "Atlas Media Widget"
+    },
+    {
+      "package": "com.ovz.carscanner.rustore",
+      "name": "Car Scanner"
+    },
+    {
+      "package": "com.salat.gbinder",
+      "name": "GInputBridge"
+    },
+    {
+      "package": "com.salat.gbinder",
+      "name": "GLauncher"
+    },
+    {
+      "package": "com.salat.gsplit",
+      "name": "GSplit"
+    },
+    {
+      "package": "com.salat.passengerseat",
+      "name": "Atlas • Пассажирское кресло"
+    },
+    {
+      "package": "com.spywer.seatsettings",
+      "name": "Seat Settings"
+    },
+    {
+      "package": "com.termoneplus",
+      "name": "Терминал"
+    },
+    {
+      "package": "dezz.gnssshare.client",
+      "name": "GPS клиент"
+    },
+    {
+      "package": "dezz.status.widget",
+      "name": "Виджет информации"
+    },
+    {
+      "package": "dezz.stealth",
+      "name": "Сервисный режим"
+    },
+    {
+      "package": "ilko.soft.datecalculator",
+      "name": "Date calculator"
+    },
+    {
+      "package": "io.github.romanvht.byedpi",
+      "name": "ByeByeDPI"
+    },
+    {
+      "package": "mobi.zona",
+      "name": "Zona"
+    },
+    {
+      "package": "org.jarvis",
+      "name": "Jarvis"
+    },
+    {
+      "package": "org.telegram.messenger.web",
+      "name": "Telegram"
+    },
+    {
+      "package": "polis.app.stopwatch",
+      "name": "Секундомер"
+    },
+    {
+      "package": "ru.Tkachuk.MyCar",
+      "name": "Моя машина"
+    },
+    {
+      "package": "ru.climator",
+      "name": "Climator"
+    },
+    {
+      "package": "ru.fmplay",
+      "name": "FMPLAY"
+    },
+    {
+      "package": "ru.kinopoisk",
+      "name": "Кинопоиск"
+    },
+    {
+      "package": "ru.mehanik88.cityraysettings",
+      "name": "GSettings"
+    },
+    {
+      "package": "ru.mehanik88.gmarket",
+      "name": "GStore"
+    },
+    {
+      "package": "ru.rutube.app",
+      "name": "RUTUBE"
+    },
+    {
+      "package": "ru.vk.store",
+      "name": "RuStore"
+    },
+    {
+      "package": "ru.yandex.androidkeyboard",
+      "name": "Яндекс Клавиатура"
+    },
+    {
+      "package": "ru.yandex.music",
+      "name": "Я.Музыка"
+    },
+    {
+      "package": "ru.yandex.weatherplugin",
+      "name": "Я.Погода"
+    },
+    {
+      "package": "ru.yandex.yandexnavi",
+      "name": "Навигатор"
+    },
+    {
+      "package": "tts.smartvoice",
+      "name": "SmartVoice"
+    },
+    {
+      "package": "vladimirus.team.risovalka",
+      "name": "Рисуем Пальцем"
+    }
+  ]
+}

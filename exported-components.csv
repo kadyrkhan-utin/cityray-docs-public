@@ -1,0 +1,42 @@
+﻿package;component;type;what
+com.geely.hvac;content://com.geely.hvac;provider;HVAC-панель: URI `hvac/query`, проекции open/close/getVisibility
+com.geely.lifeControl;LifeControlService;service;action android.intent.action.LIFECONTROL_SERVICE
+com.autolink.miscservice;VehicleWindowService;service;окна ТС (вендорный)
+com.autolink.miscservice;VarientService;service;варианты/конфигурация ГУ
+com.autolink.miscservice;KeystoreService;service;ключи/крипто
+com.autolink.diagnosticservice;DiagnosticService;service;диагностика ТС
+com.autolink.otaservice;OTAService;service;обновления ПО
+com.autolink.otaservice;OTAFdbusService;service;OTA через FDBus
+com.autolink.carproxyservice;CarProxyService;service;прокси car-API
+com.autolink.dcm;DeviceConnectService;service;подключение устройства (телефон)
+com.autolink.bluetoothservice;BluetoothService;service;BT-стек вендора
+com.autolink.audioextservice;AudioExtService / AudioExtControlService;service;внешний аудио-контроль
+com.autolink.multiwindow.service;MultiWindowService;service;мультиоконность ГУ
+com.autolink.powerservice;PowerService;service;питание/сон
+com.autolink.hardkeyservice;HardKeyAdapterService;service;аппаратные кнопки
+com.autolink.tcamservice;TcamService / XCallService / TBoxService;service;телематика/T-Box
+com.autolink.timesync.service;TimeSyncService;service;синхронизация времени
+com.autolink.diminteraction;DIMKeyService / DIMMediaInteractioncService / DIMNaviInteractioncService / DIMAppDockService;service;взаимодействие с приборной панелью (DIM)
+com.kotei.webserver;CoreService;service;AndServer HTTP (веб-пульт, /user/login, index)
+com.kotei.psdbluetooth;PsdBluetoothService;service;BT пассажирского экрана
+com.kotei.trackball;TrackBallService;service;трекбол/тач
+com.geely.push;PushService / PushContentProvider;service/provider;push и облачные сообщения
+com.geely.theme;ThemeService;service;темы
+com.geely.usbservice;UsbService;service;USB-медиа
+com.geely.vrmiddlewareservice;VrMiddleWareService;service;VR/голосовой посредник
+com.geely.radio.service;RadioService;service;радио
+com.geely.btservice;BluetoothService;service;BT-медиа
+com.geely.cpaaservice;CPAAService;service;CarPlay/Android Auto мост
+com.geely.energymanagement;GlyChargingService;service;энергия/зарядка
+com.geely.gallery;SearchProvider;provider;поиск по галерее
+com.geely.mediacenterservice;MainService / MediaCenterReceiver;service/receiver;медиацентр
+com.geely.inputservice;InputService;service;ввод (кнопки руля)
+com.geely.dimservice;DimService;service;приборная панель
+com.geely.screengestureservice;GestureService;service;жесты экрана
+com.geely.settings;SettingSearchProvider;provider;поиск настроек
+com.iflytek.cutefly.speechclient.hmi;SpeechClientService;service;голосовой ассистент iFlytek
+com.iflytek.autofly.avatar;AvatarService / OperatorMallAidl;service;аватар/магазин
+com.igrs.autolink;RaopServer / ScreenRecordService / KeepOnIosService;service;AirPlay/запись экрана
+com.ssyw.drservice;DrService;service;dead reckoning (GNSS)
+com.autolink.engineermode;MainActivity;activity;инженерное меню
+ecarx.controlboard;QSFragment;service;control board
